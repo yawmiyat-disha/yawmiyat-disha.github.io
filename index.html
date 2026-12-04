@@ -1,9 +1,9 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b1a2e"><link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon-192.png"><title>يوميات ديشا</title>
+<link rel="icon" href="4-icon-192.png"><title>يوميات ديشا</title>
 <style>
-@font-face{font-family:Cairo;src:url(Cairo.ttf);font-weight:200 1000;font-display:swap}
+@font-face{font-family:Cairo;src:url(6-Cairo.ttf);font-weight:200 1000;font-display:swap}
 :root{--bg:#0b1a2e;--card:#13294a;--card2:#1a3560;--gold:#e8c26a;--green:#3fb97a;--amber:#f2a93b;--blue:#5aa9ff;--red:#e5484d;--mut:#8fa8c8}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:radial-gradient(circle at 50% -10%,#1c3a6a,var(--bg) 55%) fixed;color:#fff;font-family:Cairo,system-ui,sans-serif;font-size:19px;padding-bottom:50px;min-height:100vh}
@@ -81,7 +81,7 @@ function check(){
  document.getElementById('clock').textContent=new Date().toLocaleString('ar-EG',{weekday:'long',hour:'2-digit',minute:'2-digit'});
  let msgs=[];for(const[p,v]of Object.entries(PAGES))v.t.forEach(t=>{const d=get(p,t),m=mins(t);if(d.status=='building'&&m<=30&&m>0)msgs.push(`${I('warn')} ${v.n} ${t}: باقي ${m} د ومش جاهز`)});
  const a=document.getElementById('alert');a.style.display=msgs.length?'block':'none';a.innerHTML=msgs.join('<br>');
- if(msgs.length&&'Notification' in window&&Notification.permission=='granted'){const k=new Date().toDateString()+msgs.join();if(localStorage.lastN!=k){localStorage.lastN=k;new Notification('يوميات ديشا',{body:a.innerText,icon:'icon-192.png'})}}}
+ if(msgs.length&&'Notification' in window&&Notification.permission=='granted'){const k=new Date().toDateString()+msgs.join();if(localStorage.lastN!=k){localStorage.lastN=k;new Notification('يوميات ديشا',{body:a.innerText,icon:'4-icon-192.png'})}}}
 document.getElementById('notif').onclick=()=>'Notification' in window&&Notification.requestPermission();
 document.getElementById('reset').onclick=()=>{if(confirm('يوم جديد؟')){Object.values(S).forEach(d=>d.status='building');save();render()}};
 render();setInterval(()=>{if(!document.activeElement||!/TEXTAREA|INPUT/.test(document.activeElement.tagName))render()},30000);
