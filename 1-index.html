@@ -1,0 +1,89 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1a2e"><link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png"><title>يوميات ديشا</title>
+<style>
+@font-face{font-family:Cairo;src:url(Cairo.ttf);font-weight:200 1000;font-display:swap}
+:root{--bg:#0b1a2e;--card:#13294a;--card2:#1a3560;--gold:#e8c26a;--green:#3fb97a;--amber:#f2a93b;--blue:#5aa9ff;--red:#e5484d;--mut:#8fa8c8}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:radial-gradient(circle at 50% -10%,#1c3a6a,var(--bg) 55%) fixed;color:#fff;font-family:Cairo,system-ui,sans-serif;font-size:19px;padding-bottom:50px;min-height:100vh}
+svg{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em}
+header{padding:20px 16px 12px;text-align:center}
+h1{margin:0;font-size:30px;font-weight:800;color:var(--gold);letter-spacing:.5px}
+#clock{color:var(--mut);margin-top:2px;font-size:17px}
+#alert{display:none;margin:8px 14px;background:linear-gradient(135deg,#d93a40,#a82329);padding:12px 14px;border-radius:16px;font-weight:700;font-size:18px;line-height:1.6;box-shadow:0 6px 18px #d93a4055}
+.tabs{display:flex;gap:8px;padding:8px 14px}
+.tabs button{flex:1;padding:12px 4px;font:700 18px Cairo;border:0;border-radius:14px;background:var(--card);color:var(--mut)}
+.tabs button.on{background:var(--gold);color:#1a2438;box-shadow:0 4px 14px #e8c26a44}
+.card{background:linear-gradient(160deg,var(--card2),var(--card));margin:12px 14px;border-radius:22px;padding:16px;border:1px solid #ffffff12;position:relative;overflow:hidden;box-shadow:0 8px 20px #0006}
+.card:before{content:"";position:absolute;top:0;right:0;bottom:0;width:7px;background:var(--amber)}
+.card.ready:before{background:var(--green)}.card.posted:before{background:var(--blue)}
+.card.posted{opacity:.65}.card.late{outline:2px solid var(--red)}
+.top{display:flex;justify-content:space-between;align-items:center}
+.t{font-size:38px;font-weight:800;line-height:1.1;direction:ltr}
+.badge{font-size:15px;font-weight:700;padding:5px 12px;border-radius:30px;background:#ffffff14}
+.cd{color:var(--mut);font-size:17px;margin:2px 0 10px}.late .cd{color:#ff8a8e;font-weight:700}
+.st{display:flex;gap:6px}.st button{flex:1;padding:12px 2px;font:700 16px Cairo;border:0;border-radius:12px;background:#0b1a2e99;color:var(--mut)}
+.st button.sel[data-s=building]{background:var(--amber);color:#2a1a00}
+.st button.sel[data-s=ready]{background:var(--green);color:#052415}
+.st button.sel[data-s=posted]{background:var(--blue);color:#021a38}
+textarea,input{width:100%;margin-top:10px;padding:12px 14px;font:500 17px Cairo;border-radius:14px;border:1px solid #ffffff14;background:#0b1a2ecc;color:#fff;outline:0}
+textarea{min-height:84px;resize:vertical}textarea:focus,input:focus{border-color:var(--gold)}
+.row{display:flex;gap:8px;margin-top:10px}
+.row button,.row a{flex:1;padding:14px 6px;font:700 17px Cairo;border:0;border-radius:14px;background:#2d5a9c;color:#fff;text-align:center;text-decoration:none}
+.row .cl{background:#3b4f7a}.row a{background:#2a7d5b}
+.big{display:block;margin:12px 14px;width:calc(100% - 28px);padding:15px;font:700 18px Cairo;border:0;border-radius:16px;background:var(--card);color:#fff}
+</style></head><body>
+<svg style="display:none"><defs>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8M10 20a2 2 0 0 0 4 0"/></symbol>
+<symbol id="i-ref" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7L20 8M20 3v5h-5"/></symbol>
+<symbol id="i-ok" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3l10 18H2zM12 10v5M12 18v.5"/></symbol>
+</defs></svg>
+<header><h1><svg><use href="#i-cal"/></svg> يوميات ديشا</h1><div id="clock"></div></header>
+<div id="alert"></div>
+<div class="tabs" id="tabs"></div><div id="list"></div>
+<button class="big" id="notif"><svg><use href="#i-bell"/></svg> فعّل التنبيهات</button>
+<button class="big" id="reset"><svg><use href="#i-ref"/></svg> يوم جديد (رجّع كل الحالات لـ قيد التجهيز)</button>
+<script>
+const I=n=>`<svg><use href="#i-${n}"/></svg>`;
+const PAGES={ushaq:{n:'عشاق الابتهالات',t:['12:00','16:00','20:00']},wamda:{n:'ومضة',t:['13:00','17:00','21:00']},hanet:{n:'هانت',t:['14:00','18:00','22:05']}};
+const ST={building:'قيد التجهيز',ready:'جاهز',posted:'تم النشر'};
+let S=JSON.parse(localStorage.getItem('nashr')||'{}'),cur=localStorage.getItem('tab')||'ushaq';
+const save=()=>localStorage.setItem('nashr',JSON.stringify(S));
+const get=(p,t)=>S[p+'_'+t]||(S[p+'_'+t]={status:'building',caption:'',link:''});
+function mins(t){const[h,m]=t.split(':').map(Number);const d=new Date();d.setHours(h,m,0,0);return Math.round((d-new Date())/60000)}
+function fmt(m){if(m<=0)return'عدّى الميعاد';const h=Math.floor(m/60);return 'باقي '+(h?h+' س و ':'')+(m%60)+' د'}
+function copy(txt,b){if(!txt){b.innerHTML='فاضي!';return}const o=b.innerHTML;navigator.clipboard.writeText(txt).then(()=>{b.innerHTML=I('ok')+' اتنسخ';setTimeout(()=>b.innerHTML=o,1200)})}
+function render(){
+ document.getElementById('tabs').innerHTML=Object.entries(PAGES).map(([k,v])=>`<button class="${k==cur?'on':''}" onclick="cur='${k}';localStorage.setItem('tab',cur);render()">${v.n}</button>`).join('');
+ const L=document.getElementById('list'),y=window.scrollY;L.innerHTML='';
+ PAGES[cur].t.forEach(t=>{const d=get(cur,t),m=mins(t),late=d.status=='building'&&m<=30&&m>-60;
+  const c=document.createElement('div');c.className='card '+d.status+(late?' late':'');
+  c.innerHTML=`<div class="top"><div class="t">${t}</div><div class="badge">${ST[d.status]}</div></div>
+  <div class="cd">${d.status=='posted'?'✓ تم':fmt(m)}${late?' · مش جاهز!':''}</div>
+  <div class="st">${Object.entries(ST).map(([k,v])=>`<button data-s="${k}" class="${d.status==k?'sel':''}">${v}</button>`).join('')}</div>
+  <textarea placeholder="الكابشن والهاشتاجات">${d.caption}</textarea>
+  <input placeholder="لينك الفيديو" value="${d.link}">
+  <div class="row"><button class="cc">${I('copy')} انسخ الكابشن</button><button class="cl">${I('link')} انسخ اللينك</button></div>
+  ${d.link?`<div class="row"><a href="${d.link}" target="_blank">${I('play')} افتح الفيديو</a></div>`:''}`;
+  c.querySelectorAll('.st button').forEach(b=>b.onclick=()=>{d.status=b.dataset.s;save();render()});
+  const ta=c.querySelector('textarea'),inp=c.querySelector('input');
+  ta.oninput=()=>{d.caption=ta.value;save()};inp.onchange=()=>{d.link=inp.value;save();render()};
+  c.querySelector('.cc').onclick=e=>copy(d.caption,e.currentTarget);c.querySelector('.cl').onclick=e=>copy(d.link,e.currentTarget);
+  L.appendChild(c)});
+ window.scrollTo(0,y);check()}
+function check(){
+ document.getElementById('clock').textContent=new Date().toLocaleString('ar-EG',{weekday:'long',hour:'2-digit',minute:'2-digit'});
+ let msgs=[];for(const[p,v]of Object.entries(PAGES))v.t.forEach(t=>{const d=get(p,t),m=mins(t);if(d.status=='building'&&m<=30&&m>0)msgs.push(`${I('warn')} ${v.n} ${t}: باقي ${m} د ومش جاهز`)});
+ const a=document.getElementById('alert');a.style.display=msgs.length?'block':'none';a.innerHTML=msgs.join('<br>');
+ if(msgs.length&&'Notification' in window&&Notification.permission=='granted'){const k=new Date().toDateString()+msgs.join();if(localStorage.lastN!=k){localStorage.lastN=k;new Notification('يوميات ديشا',{body:a.innerText,icon:'icon-192.png'})}}}
+document.getElementById('notif').onclick=()=>'Notification' in window&&Notification.requestPermission();
+document.getElementById('reset').onclick=()=>{if(confirm('يوم جديد؟')){Object.values(S).forEach(d=>d.status='building');save();render()}};
+render();setInterval(()=>{if(!document.activeElement||!/TEXTAREA|INPUT/.test(document.activeElement.tagName))render()},30000);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
